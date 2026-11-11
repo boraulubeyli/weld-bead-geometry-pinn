@@ -1,0 +1,164 @@
+{
+  "profile_dir": "../data/profile_fit_review_second_half",
+  "raw_data_dir": "../data/training_csv",
+  "output_dir": "sonuclar",
+  "target_profile": "selected_fit",
+  "width_target": "fitted_support_width",
+  "geometry_source": "full_analytical_fit",
+  "coordinate_origin": "midpoint_of_fitted_feet",
+  "hard_zero_feet": true,
+  "lateral_foot_gate": "local_quintic",
+  "foot_transition_fraction": 0.05,
+  "seed": 42,
+  "epochs": 2500,
+  "learning_rate": 0.002,
+  "cpu_threads": 4,
+  "validation_interval": 25,
+  "input_representation": "analytical_fit_parameters",
+  "input_feature_count": 22,
+  "encoder_layers": [
+    32,
+    16
+  ],
+  "shape_layers": [
+    32,
+    32,
+    32
+  ],
+  "width_layers": [
+    16
+  ],
+  "activation": "tanh",
+  "optimizer": "Adam",
+  "weight_decay": 0.0,
+  "gradient_clip_norm": 10.0,
+  "data_loss_weights": {
+    "profile_45": 10.0,
+    "width_45": 1.0
+  },
+  "extra_loss_weights": {
+    "boundary": 0.0,
+    "area": 0.0,
+    "gravity_centroid": 0.0,
+    "smooth": 0.0,
+    "positivity": 0.0
+  },
+  "input_angles_deg": [
+    0,
+    90
+  ],
+  "input_scenarios": [
+    [
+      2,
+      450
+    ],
+    [
+      4,
+      450
+    ],
+    [
+      4,
+      750
+    ],
+    [
+      4,
+      1050
+    ],
+    [
+      4,
+      1350
+    ],
+    [
+      6,
+      450
+    ],
+    [
+      6,
+      750
+    ],
+    [
+      6,
+      1050
+    ],
+    [
+      6,
+      1350
+    ],
+    [
+      8,
+      450
+    ],
+    [
+      8,
+      750
+    ],
+    [
+      8,
+      1050
+    ],
+    [
+      8,
+      1350
+    ]
+  ],
+  "split_45": {
+    "train": [
+      [
+        2,
+        450
+      ],
+      [
+        4,
+        450
+      ],
+      [
+        4,
+        1350
+      ],
+      [
+        6,
+        450
+      ],
+      [
+        6,
+        1050
+      ],
+      [
+        8,
+        450
+      ],
+      [
+        8,
+        750
+      ],
+      [
+        8,
+        1350
+      ]
+    ],
+    "validation": [
+      [
+        4,
+        750
+      ],
+      [
+        6,
+        1350
+      ]
+    ],
+    "test": [
+      [
+        4,
+        1050
+      ],
+      [
+        6,
+        750
+      ],
+      [
+        8,
+        1050
+      ]
+    ]
+  }
+}

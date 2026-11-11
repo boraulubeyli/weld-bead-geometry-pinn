@@ -1,0 +1,28 @@
+{
+  "data_dir": "training_csv",
+  "cache_dir": "profile_cache_v7",
+  "output_dir": "scenario_results_v7_second_half",
+  "preprocessing_version": "v6_301_median_complete_second_half_v3",
+  "seed": 42,
+  "epochs": 2500,
+  "learning_rate": 0.002,
+  "max_sections": 500,
+  "log_every": 25,
+  "cpu_threads": 4,
+  "learn_width": true,
+  "evaluate_test": false,
+  "split": {
+    "train": [[2, 450], [4, 450], [4, 1350], [6, 450], [6, 1050], [8, 450], [8, 750], [8, 1350]],
+    "validation": [[4, 750], [6, 1350]],
+    "test": [[4, 1050], [6, 750], [8, 1050]]
+  },
+  "loss_weights": {
+    "boundary": 10.0,
+    "profile_45": 10.0,
+    "width_45": 1.0,
+    "area": 1.0,
+    "gravity_centroid": 1.0,
+    "smooth": 0.0001,
+    "positivity": 10.0
+  }
+}
