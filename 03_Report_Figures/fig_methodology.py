@@ -1,12 +1,10 @@
-import os
-# Folders produced by run_comparison.py and review_all_profile_fits.py
-RESULTS_DIR = os.environ.get("RESULTS_DIR", "../02_Prediction_Model/sonuclar") + "/"
-PROFILE_DIR = os.environ.get("PROFILE_DIR", "../01_Profile_Preparation/profile_fit_review_second_half") + "/"
+"""Schematic Figures 3.1, 3.2, 3.4 and 3.5 of the final report (version after the supervisor review)."""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
-plt.rcParams['font.family'] = 'Liberation Sans'
+import logging; logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
+plt.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']
 FILL = '#F1F2F4'; EDGE = '#3A3A3A'; HL = '#DDE9F3'
 
 def canvas(wpx, hpx, dpi=100):
@@ -19,8 +17,8 @@ def box(ax, x, y, w, h, text, bold=True, size=26, fill=FILL, sub=None, subsize=2
     if sub is None:
         ax.text(x+w/2, y+h/2, text, ha='center', va='center', fontsize=size, fontweight='bold' if bold else 'normal', linespacing=1.35)
     else:
-        ax.text(x+w/2, y+h/2-24, text, ha='center', va='center', fontsize=size, fontweight='bold', linespacing=1.35)
-        ax.text(x+w/2, y+h/2+56, sub, ha='center', va='center', fontsize=subsize, color='#333333', linespacing=1.3)
+        ax.text(x+w/2, y+h/2-18, text, ha='center', va='center', fontsize=size, fontweight='bold', linespacing=1.35)
+        ax.text(x+w/2, y+h/2+38, sub, ha='center', va='center', fontsize=subsize, color='#333333', linespacing=1.3)
 
 def arrow(ax, x1, y1, x2, y2):
     ax.annotate('', xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle='-|>,head_width=0.45,head_length=0.8', lw=3, color=EDGE, shrinkA=0, shrinkB=0))
@@ -58,7 +56,7 @@ def fig32(path):
         ax.text(x+w/2, y+h/2, t, ha='center', va='center', fontsize=25, fontweight='bold' if b else 'normal')
     ax.text(157, 90, 'Start region\nexcluded', ha='center', va='center', fontsize=23, linespacing=1.3)
     ax.text(1352, 90, 'End region\nexcluded', ha='center', va='center', fontsize=23, linespacing=1.3)
-    ax.text(507, 318, 'Not used\n(hand-drawn markings)', ha='center', va='center', fontsize=23, linespacing=1.3)
+    ax.text(507, 318, 'Not used\n(manual reference markings)', ha='center', va='center', fontsize=23, linespacing=1.3)
     ax.text(1002, 318, '500 cross-section\nlocations', ha='center', va='center', fontsize=23, fontweight='bold', linespacing=1.3)
     arrow(ax, 100, 412, 1410, 412)
     ax.text(755, 445, 'Welding direction', ha='center', va='center', fontsize=21)
@@ -91,7 +89,7 @@ def fig35(path):
     box(ax, 1000, 700, 680, 120, 'Width correction\nfor the requested angle', bold=False, size=25)
     line(ax, [460, 460], [822, 865]); line(ax, [1340, 1340], [822, 865]); line(ax, [460, 1340], [865, 865])
     arrow(ax, 900, 865, 900, 905)
-    box(ax, 180, 908, 1440, 172, 'Reconstruction (Equations 3.6 and 3.7)\nInterpolation of the 0° and 90° profiles plus learned correction\nPredicted profile and width with zero-height feet', size=25)
+    box(ax, 180, 908, 1440, 172, 'Reconstruction (Equations 3.1 and 3.2)\nInterpolation of the 0° and 90° profiles plus learned correction\nPredicted profile and width with zero-height feet', size=25)
     fig.savefig(path, dpi=100); plt.close(fig)
 
 if __name__ == '__main__':
